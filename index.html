@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CA Gov Matcher 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#FF6B35;--dark:#1A1A2E;--text:#1C1C1E;--muted:#6E6E73;--border:#E5E5EA;--bg:#F5F5F7;--white:#FFFFFF}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+  .site-header{background:var(--dark);position:sticky;top:0;z-index:200;border-bottom:3px solid var(--accent)}
+  .header-inner{max-width:680px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;gap:12px}
+  .site-logo{font-family:'Bitter',serif;font-weight:900;font-size:18px;color:#fff}
+  .site-logo span{color:var(--accent)}
+  .site-tag{font-size:11px;font-weight:600;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px}
+  .progress-bar{height:3px;background:rgba(255,255,255,0.1)}
+  .progress-fill{height:100%;background:var(--accent);transition:width 0.4s ease;width:0%}
+  .screen{display:none}.screen.active{display:block}
+  .intro-hero{background:var(--dark);padding:44px 24px 36px;position:relative;overflow:hidden}
+  .intro-hero::after{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,0.12) 0%,transparent 70%);pointer-events:none}
+  .election-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,107,53,0.15);border:1px solid rgba(255,107,53,0.3);border-radius:20px;padding:5px 12px;margin-bottom:18px}
+  .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+  .badge-text{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+  .intro-headline{font-family:'Bitter',serif;font-size:32px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:14px;letter-spacing:-0.5px}
+  .intro-headline em{color:var(--accent);font-style:normal}
+  .intro-sub{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:28px}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden}
+  .stat-box{background:rgba(255,255,255,0.05);padding:14px 10px;text-align:center}
+  .stat-num{font-family:'Bitter',serif;font-size:28px;font-weight:900;color:#fff;display:block}
+  .stat-lbl{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+  .intro-body{padding:28px 24px;background:var(--white)}
+  .eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:14px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+  .step{display:flex;align-items:flex-start;gap:14px}
+  .step-n{width:28px;height:28px;border-radius:50%;background:var(--dark);color:#fff;font-family:'Bitter',serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .step-t{font-size:14px;color:var(--text);line-height:1.5}
+  .step-t strong{font-weight:600;color:var(--dark)}
+  .btn-main{width:100%;padding:17px;background:var(--dark);color:#fff;border:none;border-radius:12px;font-family:'Bitter',serif;font-size:16px;font-weight:700;cursor:pointer;transition:opacity 0.15s,transform 0.15s}
+  .btn-main:active{transform:scale(0.98);opacity:0.85}
+  .btn-main:disabled{opacity:0.35;cursor:default;pointer-events:none}
+  .btn-ghost{width:100%;padding:15px;background:transparent;color:var(--dark);border:1.5px solid var(--border);border-radius:12px;font-family:'Bitter',serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
+  .sticky-foot{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);padding:14px 24px;padding-bottom:calc(14px + env(safe-area-inset-bottom));z-index:90}
+  .scr-head{background:var(--white);border-bottom:1px solid var(--border);padding:18px 24px 14px;position:sticky;top:67px;z-index:50}
+  .scr-step{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:3px}
+  .scr-title{font-family:'Bitter',serif;font-size:21px;font-weight:900;color:var(--dark);line-height:1.2}
+  .scr-sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .sel-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px}
+  .topic-sec{padding:18px 24px 4px}
+  .topic-sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px}
+  .topic-grid{display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
+  .chip{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--white);border:1.5px solid var(--border);border-radius:11px;cursor:pointer;transition:all 0.15s;user-select:none;-webkit-user-select:none}
+  .chip.sel{border-color:var(--dark);background:var(--dark)}
+  .chip.sel .chip-name{color:#fff}
+  .chip.sel .chip-cat{color:rgba(255,255,255,0.45)}
+  .chip.sel .chip-chk{opacity:1}
+  .chip.sel .info-btn{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.2)}
+  .chip-icon{font-size:20px;width:26px;text-align:center;flex-shrink:0}
+  .chip-body{flex:1;min-width:0}
+  .chip-name{font-size:14px;font-weight:600;color:var(--dark)}
+  .chip-cat{font-size:11px;color:var(--muted);margin-top:2px}
+  .info-btn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg);color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-family:'Bitter',serif;transition:all 0.15s}
+  .info-btn:active{transform:scale(0.88)}
+  .chip-chk{opacity:0;font-size:14px;color:#fff;font-weight:700;flex-shrink:0;margin-left:2px}
+  .spacer-foot{height:90px}
+  .rank-hint{margin:14px 24px;padding:11px 13px;background:rgba(255,107,53,0.06);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:13px;color:var(--text);line-height:1.5}
+  .rank-list{padding:0 24px;padding-bottom:100px}
+  .rank-item{display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--white);border:1.5px solid var(--border);border-radius:11px;margin-bottom:7px;cursor:grab;touch-action:none;transition:border-color 0.15s,background 0.15s}
+  .rank-item.dragging{opacity:0.45;border-color:var(--accent)}
+  .rank-item.over{border-color:var(--accent);background:rgba(255,107,53,0.04)}
+  .rank-n{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-family:'Bitter',serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .rank-n.hi{background:var(--accent)}
+  .rank-icon{font-size:18px;flex-shrink:0}
+  .rank-body{flex:1;min-width:0}
+  .rank-name{font-size:14px;font-weight:600;color:var(--dark)}
+  .rank-cat{font-size:11px;color:var(--muted);margin-top:1px}
+  .drag-hdl{color:#ccc;font-size:16px;flex-shrink:0}
+  .res-head{background:var(--dark);padding:30px 24px 26px;position:relative;overflow:hidden}
+  .res-head::after{content:'';position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,0.18) 0%,transparent 70%);pointer-events:none}
+  .res-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,107,53,0.8);margin-bottom:7px}
+  .res-headline{font-family:'Bitter',serif;font-size:26px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:-0.4px}
+  .res-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:9px;line-height:1.5}
+  .res-body{padding:18px 24px 20px}
+  .cand-card{background:var(--white);border-radius:14px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border);opacity:0;animation:fadeUp 0.35s ease forwards}
+  .cand-card:nth-child(1){animation-delay:0.05s}
+  .cand-card:nth-child(2){animation-delay:0.15s}
+  .cand-card:nth-child(3){animation-delay:0.25s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .card-top{padding:16px 18px 13px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border)}
+  .rank-bdg{font-family:'Bitter',serif;font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px;flex-shrink:0;margin-top:2px}
+  .gold{background:#FFF3CD;color:#9A6F00}.silver{background:#F0F0F0;color:#555}.bronze{background:#FFF0E8;color:#8B4513}
+  .cand-info{flex:1;min-width:0}
+  .cand-name{font-family:'Bitter',serif;font-size:19px;font-weight:900;color:var(--dark);line-height:1.1}
+  .cand-title{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3}
+  .cand-ideo{font-size:11px;color:var(--muted);font-style:italic;margin-top:2px}
+  .match-score{text-align:right;flex-shrink:0}
+  .score-big{font-family:'Bitter',serif;font-size:30px;font-weight:900;color:var(--dark);line-height:1}
+  .score-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+  .score-bar-w{height:3px;background:var(--border);border-radius:2px;margin-top:5px;overflow:hidden;width:56px;margin-left:auto}
+  .score-bar-f{height:100%;border-radius:2px;background:var(--accent)}
+  .card-mid{padding:14px 18px}
+  .tap-hint{font-size:11px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:4px}
+  .issues{display:flex;flex-direction:column}
+  .issue-row{border-bottom:1px solid var(--border)}
+  .issue-row:last-child{border-bottom:none}
+  .issue-header{display:flex;align-items:center;gap:9px;padding:10px 0;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .issue-ico{font-size:13px;flex-shrink:0;width:18px;text-align:center}
+  .issue-lbl{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:0;line-height:1.3}
+  .pill{font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:0.4px;flex-shrink:0}
+  .p-strong{background:#D4EDDA;color:#155724}.p-partial{background:#FFF3CD;color:#856404}.p-weak{background:#F8D7DA;color:#721C24}
+  .expand-icon{font-size:11px;color:var(--muted);flex-shrink:0;transition:transform 0.2s;margin-left:2px}
+  .issue-row.open .expand-icon{transform:rotate(180deg)}
+  .issue-detail{display:none;padding:2px 0 13px 27px;font-size:13px;color:#444;line-height:1.65}
+  .issue-row.open .issue-detail{display:block}
+  .card-bot{padding:12px 18px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .via-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted)}
+  .via-dots{display:flex;gap:3px}
+  .vdot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+  .vdot.on{background:var(--dark)}
+  .caveat-box{background:rgba(255,107,53,0.05);border:1px solid rgba(255,107,53,0.18);border-radius:12px;padding:15px;margin-top:18px}
+  .caveat-ttl{font-family:'Bitter',serif;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:7px}
+  .caveat-txt{font-size:13px;line-height:1.6;color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--muted);text-align:center;padding:16px 24px 32px;line-height:1.5}
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:500;display:none;align-items:flex-end;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal-sheet{background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:82vh;display:flex;flex-direction:column;animation:slideUp 0.26s ease}
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 0;flex-shrink:0}
+  .modal-scroll{overflow-y:auto;padding:16px 24px 24px;flex:1}
+  .modal-icon{font-size:30px;margin-bottom:10px}
+  .modal-title{font-family:'Bitter',serif;font-size:20px;font-weight:900;color:var(--dark);margin-bottom:4px;line-height:1.2}
+  .modal-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:14px}
+  .modal-desc{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:16px}
+  .modal-why-box{background:rgba(255,107,53,0.06);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 13px}
+  .modal-why-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:5px}
+  .modal-why{font-size:13px;color:var(--text);line-height:1.65}
+  .modal-foot{flex-shrink:0;background:var(--white);padding:12px 24px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+  .modal-foot button{width:100%;padding:14px;background:var(--dark);color:#fff;border:none;border-radius:10px;font-family:'Bitter',serif;font-size:15px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-logo">CA<span>Gov</span>Match</div>
+    <div class="site-tag">2026 Primary</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+</header>
+
+<div class="screen active" id="s-intro">
+  <div class="intro-hero">
+    <div class="election-badge"><div class="badge-dot"></div><span class="badge-text">June 2, 2026</span></div>
+    <h1 class="intro-headline">Which Democrat is your<br><em>real</em> match?</h1>
+    <p class="intro-sub">Seven Democrats are running to replace Gavin Newsom. Pick your issues, rank what matters, and find your candidate.</p>
+    <div class="stat-row">
+      <div class="stat-box"><span class="stat-num">7</span><div class="stat-lbl">Candidates</div></div>
+      <div class="stat-box"><span class="stat-num">20</span><div class="stat-lbl">Topics</div></div>
+      <div class="stat-box"><span class="stat-num">2</span><div class="stat-lbl">Advance</div></div>
+    </div>
+  </div>
+  <div class="intro-body">
+    <div class="eyebrow">How it works</div>
+    <ul class="steps">
+      <li class="step"><div class="step-n">1</div><div class="step-t"><strong>Pick your issues</strong> — tap <strong>ⓘ</strong> on any topic to learn what it covers, then select 3–7 that matter to you.</div></li>
+      <li class="step"><div class="step-n">2</div><div class="step-t"><strong>Rank them</strong> — drag to order from most to least important.</div></li>
+      <li class="step"><div class="step-n">3</div><div class="step-t"><strong>Get your match</strong> — top 3 candidates with alignment ratings. Tap any issue to read the candidate's exact position.</div></li>
+    </ul>
+    <button class="btn-main" onclick="goTo('s-pick')">Find My Candidate &#8594;</button>
+  </div>
+</div>
+
+<div class="screen" id="s-pick">
+  <div class="scr-head">
+    <div class="scr-step">Step 1 of 2</div>
+    <div class="scr-title">Pick your issues <span class="sel-badge" id="selCnt">0</span></div>
+    <div class="scr-sub">Select 3&#8211;7 topics. Tap <strong>ⓘ</strong> on any to learn what it covers.</div>
+  </div>
+  <div class="topic-sec"><div class="topic-sec-lbl">&#128176; Fiscal Policy</div><div class="topic-grid" id="fiscal-grid"></div></div>
+  <div class="topic-sec"><div class="topic-sec-lbl">&#127963;&#65039; Social Policy</div><div class="topic-grid" id="social-grid"></div></div>
+  <div class="spacer-foot"></div>
+  <div class="sticky-foot"><button class="btn-main" id="pickBtn" disabled onclick="goToRank()">Rank My Issues &#8594;</button></div>
+</div>
+
+<div class="screen" id="s-rank">
+  <div class="scr-head">
+    <div class="scr-step">Step 2 of 2</div>
+    <div class="scr-title">Rank your priorities</div>
+    <div class="scr-sub">Drag to reorder &#8212; top = most important.</div>
+  </div>
+  <div class="rank-hint">Your <strong>top 3 topics</strong> carry the most weight in your match score.</div>
+  <div class="rank-list" id="rankList"></div>
+  <div class="sticky-foot"><button class="btn-main" onclick="computeResults()">See My Match &#8594;</button></div>
+</div>
+
+<div class="screen" id="s-results">
+  <div class="res-head">
+    <div class="res-eyebrow">Your Results</div>
+    <div class="res-headline" id="resHeadline">Your top match is&#8230;</div>
+    <div class="res-sub">Tap any issue row to read this candidate's position on it.</div>
+  </div>
+  <div class="res-body" id="resBody"></div>
+  <div class="disclaimer">Positions based on public statements, campaign platforms, and debate records as of April 2026. Swalwell excluded &#8212; suspended campaign April 12, 2026.</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-scroll">
+      <div class="modal-icon" id="mIcon"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-cat" id="mCat"></div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-why-box"><div class="modal-why-lbl">Why it matters</div><div class="modal-why" id="mWhy"></div></div>
+    </div>
+    <div class="modal-foot"><button onclick="closeModal()">Got it</button></div>
+  </div>
+</div>
+
+<script>
+var TOPICS={
+  fiscal:[
+    {id:'housing',icon:'🏠',name:'Housing Affordability & Supply',cat:'Fiscal',desc:'Covers state policies to increase the number of homes built, reduce the cost of buying or renting, and reform local zoning rules that block new construction. California has roughly 2.5 million fewer homes than it needs.',why:'The median California home costs over $800K. Whether candidates favor statewide mandates, local-control incentives, or a mix defines their approach to the #1 affordability crisis in the state.'},
+    {id:'budget',icon:'📊',name:'State Budget & Deficit Management',cat:'Fiscal',desc:'California faces a recurring structural deficit — spending more than it takes in during down cycles. Candidates differ on whether to cut services, raise taxes, draw on reserves, or restructure programs to close the gap.',why:'The 2026-27 budget carries a ~$2.9B deficit. How a governor manages this shapes every other priority from homelessness to education.'},
+    {id:'biz_reg',icon:'🏭',name:'Business Regulation',cat:'Fiscal',desc:'California has one of the highest regulatory burdens on businesses in the country — environmental rules, permitting delays, labor mandates. Some candidates want to streamline; others see regulation as essential protection.',why:'Business regulation is a core tension between economic growth and worker/environmental protection. It directly affects job creation, business departures, and cost of living.'},
+    {id:'wealth_tax',icon:'💸',name:'Wealth & Corporate Tax Policy',cat:'Fiscal',desc:"Should California raise taxes on individuals earning over $1M, increase the corporate rate, or create new taxes on financial transactions? California's top income tax rate is already 13.3% — among the highest nationally.",why:"The ultra-wealthy pay a disproportionately large share of California's income tax, which also makes the budget volatile. How far to push taxes on the rich is a defining progressive/moderate divide."},
+    {id:'homeless_spend',icon:'🏕️',name:'Homelessness Spending Strategy',cat:'Fiscal',desc:'California has spent over $20B on homelessness since 2019 with mixed results. Candidates disagree on whether the problem is underfunding, misallocation, lack of enforcement, or systemic housing failures.',why:"Voters are frustrated with visible homelessness and the sense that money isn't solving it. The spending debate is really about accountability — what actually works."},
+    {id:'pensions',icon:'📋',name:'Public Employee Pensions',cat:'Fiscal',desc:"California's pension obligations for state and local employees (CalPERS, CalSTRS) represent hundreds of billions in unfunded liabilities, creating long-term budget pressure that crowds out spending on services.",why:'A governor who takes pension reform seriously vs. one who does not will face very different constraints on future spending across all departments.'},
+    {id:'infra',icon:'🌉',name:'Infrastructure Investment',cat:'Fiscal',desc:"Roads, bridges, water systems, broadband, public transit — California's infrastructure carries large deferred maintenance backlogs. Includes the controversial high-speed rail project and regional transit expansions.",why:'Infrastructure shapes economic competitiveness and quality of life for every Californian. Debates center on which projects to prioritize, how to fund them, and whether high-speed rail is worth it.'},
+    {id:'climate_spend',icon:'⚡',name:'Climate & Energy Spending',cat:'Fiscal',desc:'State subsidies for EVs, rooftop solar, offshore wind, building electrification, wildfire prevention, and the transition away from fossil fuels. Also covers utility regulation and rising electricity rates.',why:'California has the most ambitious climate goals in the nation. These policies cost money and raise energy prices — the tension between climate ambition and household affordability is real and growing.'},
+    {id:'healthcare',icon:'🏥',name:'Healthcare Affordability',cat:'Fiscal',desc:'Covers insurance costs, prescription drug prices, Medi-Cal expansion, and the ongoing debate about a state-level single-payer system. California already covers undocumented immigrants through Medi-Cal.',why:"Healthcare is a top cost driver for California families and businesses. The single-payer debate — CalCare — is a major fault line between progressives and moderates in this race."},
+    {id:'edu_fund',icon:'📚',name:'Education Funding',cat:'Fiscal',desc:'How much the state spends on K-12 public schools, how funds are allocated to low-income districts, teacher pay, and school support services like counselors, mental health staff, and universal meals.',why:'California ranks near the bottom nationally in per-pupil spending relative to its wealth. Funding levels directly affect class sizes, teacher quality, and school resources for kids.'}
+  ],
+  social:[
+    {id:'immigration',icon:'🛂',name:'Immigration & Sanctuary State',cat:'Social',desc:"California is a sanctuary state — local law enforcement is restricted from cooperating with ICE deportations. With Trump's aggressive immigration enforcement, the new governor will decide how hard to resist federal pressure.",why:"This is a direct and immediate confrontation with the Trump administration. The governor's posture — full resistance, selective cooperation, or something in between — defines California's political identity nationally."},
+    {id:'abortion',icon:'⚖️',name:'Abortion & Reproductive Rights',cat:'Social',desc:"California has among the strongest abortion protections in the country, enshrined in the state constitution. The governor's role is defending and potentially expanding these protections against federal encroachment.",why:'With federal protections gone post-Dobbs, California has become a destination for people seeking abortions from other states. Defending and funding access is a core Democratic priority.'},
+    {id:'crim_just',icon:'🚔',name:'Criminal Justice & Public Safety',cat:'Social',desc:'Covers sentencing lengths, mandatory minimums, parole policies, DA discretion, and repeat offender accountability. Prop 47 (2014) reduced penalties; Prop 36 (2024) partially reversed that. Candidates differ sharply.',why:'California has had high-profile failures of leniency — repeat offenders committing serious crimes after release. Voters approved Prop 36 decisively. How tough a governor wants to be on crime is a defining issue.'},
+    {id:'homeless_enf',icon:'🏘️',name:'Homelessness Enforcement',cat:'Social',desc:"Should the state compel unhoused people to accept shelter or treatment? Can police clear encampments? The Supreme Court's 2024 Grants Pass ruling gave cities more latitude. Candidates range from services-only to mandatory placement.",why:'Visible encampments affect quality of life in every California city. The debate is whether compassion means services without compulsion, or whether compulsion is itself the more compassionate approach.'},
+    {id:'k12',icon:'🎒',name:'K-12 Education Reform',cat:'Social',desc:'Beyond funding — what happens inside schools. Charter school expansion vs. traditional public schools, curriculum standards, school choice, phonics-based reading instruction, smartphone bans, and teacher accountability.',why:"How California educates kids — and whether it allows market-based alternatives — is a core values divide. Charter supporters see competition as quality improvement; critics see it as defunding public schools."},
+    {id:'drugs',icon:'💊',name:'Drug Policy',cat:'Social',desc:'California decriminalized marijuana and has taken a permissive approach to drug use. Fentanyl and open drug use are visible crises in cities. Candidates differ on treatment mandates, prosecution, and harm reduction approaches.',why:'Fentanyl has fundamentally changed the drug debate. Harm reduction vs. enforcement is less clear-cut when overdose deaths are at record levels and open drug markets are visible on city streets.'},
+    {id:'police',icon:'👮',name:'Police Funding & Accountability',cat:'Social',desc:'Post-George Floyd reforms reduced police budgets and added accountability requirements in many California cities. Some candidates want to restore and increase funding; others want to maintain or deepen reform measures.',why:'Crime rates, response times, and community trust all tie back to police resources and training. The defund movement has largely receded politically, but accountability debates remain very much alive.'},
+    {id:'guns',icon:'🔒',name:'Gun Control',cat:'Social',desc:'California already has strict gun laws but candidates push further — assault weapon bans, handgun restrictions, waiting periods, microstamping. The governor also plays a key role defending state laws against federal challenges.',why:"Despite strict laws, gun violence persists. Candidates compete to show the strongest defense of California's existing gun laws and most willingness to fight federal preemption."},
+    {id:'lgbtq',icon:'🏳️',name:'LGBTQ+ Rights & Policy',cat:'Social',desc:'Protecting trans youth from federal restrictions, defending gender-affirming care funding, opposing parental rights legislation, and making California a refuge state for LGBTQ+ people facing persecution elsewhere.',why:'With the Trump administration targeting trans rights nationally, the California governor will be a key national defender. Candidates mostly agree directionally but differ in emphasis and aggressiveness.'},
+    {id:'inequality',icon:'📉',name:'Wealth Inequality & Labor',cat:'Social',desc:'Minimum wage increases, gig worker rights, union protections, corporate pay ratios, and policies targeting the growing gap between high earners and everyone else. Includes AB5-style worker classification debates.',why:'California has the highest income inequality of any large state despite being the most progressive. The wealth gap has widened for decades — candidates differ sharply on how aggressively to address it.'}
+  ]
+};
+
+var CANDS=[
+  {id:'porter',name:'Katie Porter',title:'Former Congressmember, Orange County',ideo:'Progressive',viability:5,
+    scores:{housing:8,budget:6,biz_reg:5,wealth_tax:9,homeless_spend:6,pensions:6,infra:7,climate_spend:7,healthcare:8,edu_fund:9,immigration:9,abortion:10,crim_just:5,homeless_enf:5,k12:6,drugs:7,police:6,guns:9,lgbtq:10,inequality:9},
+    align:{housing:'strong',budget:'partial',biz_reg:'partial',wealth_tax:'strong',homeless_spend:'partial',pensions:'partial',infra:'strong',climate_spend:'strong',healthcare:'strong',edu_fund:'strong',immigration:'strong',abortion:'strong',crim_just:'weak',homeless_enf:'weak',k12:'partial',drugs:'partial',police:'partial',guns:'strong',lgbtq:'strong',inequality:'strong'},
+    stances:{housing:'Wants statewide mandates to force cities to permit more housing, arguing that building at competitor-state pace could cut California housing costs by nearly 20%. She frames the crisis as a policy failure and is willing to override local control to fix it.',budget:'Supports raising taxes on high earners over cutting services to close the deficit. Her instinct is to protect spending levels and find revenue to match.',biz_reg:'Does not prioritize deregulation. Her background is holding corporations accountable as a consumer protection attorney — she views strong regulation as essential, not burdensome.',wealth_tax:'This is her core economic identity. Advocates aggressively for higher taxes on earners above $1M and on corporations. Models her approach directly on Sen. Elizabeth Warren\'s wealth tax framework.',homeless_spend:'Supports increased spending on housing and mental health services. Skeptical of enforcement-first approaches — prefers treatment and permanent supportive housing over policing.',pensions:'Supports maintaining pension obligations to public workers. Not a vocal pension reformer and unlikely to take on CalPERS or CalSTRS politically.',infra:'Supports major infrastructure investment as core economic policy — roads, transit, broadband. Less outspoken on high-speed rail specifically.',climate_spend:"Supports California's clean energy transition and state subsidies. Backs EV incentives, building electrification, and wildfire prevention funding.",healthcare:"Running on lowering healthcare costs for families and small businesses. Supports expanded Medi-Cal and prescription drug price controls. Hasn't explicitly backed single-payer but her instincts lean that way.",edu_fund:'Strongest public school investment advocate among top-tier candidates. Praised Newsom\'s universal school meals program. Wants to increase per-pupil spending and teacher pay. Zero charter school baggage.',immigration:'Full sanctuary posture — would resist all ICE cooperation and use the governor\'s office as a bulwark against federal deportation enforcement. Frames this as defending California values.',abortion:"Among the strongest in the field on reproductive rights. Would defend and expand California's constitutional protections and fund abortion access for patients traveling from other states.",crim_just:'Opposed Prop 36, which increased penalties for drug and theft crimes. Leans toward sentencing reform and diversion programs over incarceration. This is the clearest gap for voters who want tougher enforcement.',homeless_enf:'Favors services-first, non-coercive approaches. Less supportive of mandatory shelter placement or encampment clearances than moderate Democrats.',k12:'Pro-public school and anti-privatization. Skeptical of charter school expansion. Her focus is on funding levels and teacher support rather than structural reform.',drugs:'Supports harm reduction approaches — treatment, naloxone access, potentially safe consumption sites. Less focused on criminal penalties for drug use.',police:'Supports accountability reforms but not defunding. Centrist on police funding — would not push for major increases or major cuts.',guns:"Among the strongest gun control advocates in the race. Would push to expand California's already strict laws and fight any federal attempts to weaken them.",lgbtq:'Perfect progressive record on LGBTQ+ rights. Would make California a refuge state for trans youth and adults and aggressively fight federal restrictions on gender-affirming care.',inequality:'Core to her identity as a consumer protection attorney. Built her entire congressional career on holding corporations and banks accountable for exploiting workers and consumers.'}
+  },
+  {id:'steyer',name:'Tom Steyer',title:'Billionaire Investor & Climate Activist',ideo:'Progressive',viability:4,
+    scores:{housing:7,budget:5,biz_reg:4,wealth_tax:8,homeless_spend:6,pensions:5,infra:7,climate_spend:10,healthcare:7,edu_fund:7,immigration:9,abortion:9,crim_just:4,homeless_enf:4,k12:5,drugs:7,police:5,guns:8,lgbtq:9,inequality:8},
+    align:{housing:'strong',budget:'partial',biz_reg:'weak',wealth_tax:'strong',homeless_spend:'partial',pensions:'partial',infra:'strong',climate_spend:'strong',healthcare:'strong',edu_fund:'partial',immigration:'strong',abortion:'strong',crim_just:'weak',homeless_enf:'weak',k12:'partial',drugs:'partial',police:'weak',guns:'strong',lgbtq:'strong',inequality:'strong'},
+    stances:{housing:'Supports accelerating housing construction, especially affordable and workforce housing. Views housing as intertwined with climate — dense infill development near transit is central to his vision.',budget:'Less detailed than other candidates on budget mechanics. Expects revenue from taxing the wealthy to help stabilize state finances over time.',biz_reg:'Least business-friendly Democrat in the field. Views strong regulation as essential to protecting workers, consumers, and the environment.',wealth_tax:'Vocally supports taxing the ultra-wealthy — somewhat ironic given his own billionaire status, but consistent with his decade of funding progressive causes.',homeless_spend:"Supports substantial spending on housing and mental health services. Hasn't proposed enforcement-heavy approaches — views the crisis as rooted in a lack of housing, not individual behavior.",pensions:'No distinctive position. Likely to maintain current pension obligations rather than push for structural reform.',infra:'Supports infrastructure investment, particularly around clean energy and transit corridors. Less focused on roads and traditional infrastructure.',climate_spend:'This is his defining issue. Founded NextGen America specifically to fight climate change. Would push the most aggressive climate spending agenda of any candidate — green energy subsidies, building electrification, EV mandates, offshore wind.',healthcare:"Supports lowering healthcare costs and expanding coverage. His progressive instincts point toward single-payer but he hasn't staked out a clear position.",edu_fund:'Supports public education investment. Was appointed by Newsom to lead the Task Force on Business and Jobs Recovery. Education is on his platform but not his signature issue.',immigration:"Full sanctuary protections. Strong anti-Trump resistance posture. Would use the governor's office aggressively against federal immigration enforcement of any kind.",abortion:"Strongly pro-choice. Would defend California's constitutional protections and fund abortion access for patients traveling from restrictive states.",crim_just:'Weakest public safety posture in the field. Opposed Prop 36. Has no meaningful record on criminal justice enforcement. Focuses on root causes — housing, mental health, poverty — rather than penalties.',homeless_enf:'Housing-first with zero enforcement emphasis. Least likely of any major candidate to support mandatory shelter placement or encampment clearances.',k12:"Supports public schools over charter expansion but hasn't made it a centerpiece issue.",drugs:'Harm reduction focus. Supports treatment-first approaches and opposes harsh criminal penalties for drug use.',police:"Has not campaigned on increasing police funding. No significant record on law enforcement investment.",guns:"Strong gun control advocate. Supports expanding California's restrictions and fighting any federal preemption attempts.",lgbtq:'Strongly supportive. Would position California as a national refuge for LGBTQ+ rights and fight federal restrictions.',inequality:'Spent over a decade personally funding progressive causes targeting wealth inequality — despite, or because of, his own extreme wealth. One of the more credible voices on this issue in the field.'}
+  },
+  {id:'becerra',name:'Xavier Becerra',title:'Former HHS Secretary & CA Attorney General',ideo:'Center-Left',viability:3,
+    scores:{housing:7,budget:6,biz_reg:6,wealth_tax:7,homeless_spend:6,pensions:6,infra:7,climate_spend:7,healthcare:9,edu_fund:7,immigration:9,abortion:9,crim_just:6,homeless_enf:5,k12:6,drugs:6,police:6,guns:8,lgbtq:9,inequality:7},
+    align:{housing:'strong',budget:'partial',biz_reg:'partial',wealth_tax:'strong',homeless_spend:'partial',pensions:'partial',infra:'strong',climate_spend:'strong',healthcare:'strong',edu_fund:'strong',immigration:'strong',abortion:'strong',crim_just:'partial',homeless_enf:'partial',k12:'partial',drugs:'partial',police:'partial',guns:'strong',lgbtq:'strong',inequality:'strong'},
+    stances:{housing:"Prioritizes housing as part of a broader affordability agenda. Says he would have moved faster than Newsom on the housing crisis. Supports building more homes but hasn't proposed the most aggressive mandates.",budget:'Fiscal centrist — frames the challenge as requiring both revenue and spending discipline. Cites his experience managing large federal budgets at HHS as preparation.',biz_reg:"More moderate than Porter or Steyer on regulation. Acknowledges California's business climate challenges without calling for wholesale deregulation.",wealth_tax:'Supports higher taxes on the wealthy as part of a balanced approach to closing the deficit. Less specific and aggressive than Porter on the details.',homeless_spend:"Supports investing in housing and mental health services. Hasn't taken a strong enforcement position publicly.",pensions:'Has not staked out a distinctive position on pension reform. Likely to maintain existing obligations.',infra:'Supports infrastructure investment. Has said he would have pushed for faster accountability on high-speed rail.',climate_spend:"Supports California's existing clean energy goals and climate spending programs. Mainstream Democratic position.",healthcare:"His signature issue. Led the Biden administration's HHS — expanded Medi-Cal, defended the ACA, fought pharmaceutical companies on drug prices. Would make lowering drug costs and expanding coverage his top fiscal priority as governor.",edu_fund:'Committed to public school funding as part of his affordability platform. No charter school complications. Supports teacher pay increases and counselor expansion.',immigration:'Filed over 122 lawsuits against the first Trump administration as California AG. Full sanctuary state supporter. This is his clearest and most documented executive record.',abortion:"Strong defender. Led federal legal battles to protect reproductive rights at HHS. Would use every tool of the governor's office to fight federal restrictions.",crim_just:"More moderate than Porter or Steyer — doesn't lean into sentencing reform or tough-on-crime politics. Centrist position focused on accountability and public safety without being ideologically rigid in either direction.",homeless_enf:'Leans services-first but slightly more open to accountability measures than Porter or Steyer.',k12:"Supports public schools and accountability in education. Has not weighed in strongly on charter schools. Education is part of his platform, not the centerpiece.",drugs:'Conventional center-left — treatment and harm reduction over criminalization, but not advocating for full decriminalization.',police:"Centrist — supported police accountability reforms as AG while also defending officers' due process rights. Would not defund or dramatically cut, but wouldn't dramatically increase funding either.",guns:"Supports California's strict gun laws and would defend them as governor. Led legal fights against federal gun preemption as AG.",lgbtq:'Strong supporter. Led HHS efforts to protect gender-affirming care funding under Biden. Would continue and strengthen those protections.',inequality:"Track record defending workers' wages and labor rights in dozens of AG-level enforcement cases against large employers in California."}
+  },
+  {id:'villaraigosa',name:'Antonio Villaraigosa',title:'Former Mayor of Los Angeles',ideo:'Moderate',viability:3,
+    scores:{housing:6,budget:7,biz_reg:7,wealth_tax:6,homeless_spend:7,pensions:7,infra:8,climate_spend:6,healthcare:7,edu_fund:6,immigration:8,abortion:8,crim_just:8,homeless_enf:8,k12:7,drugs:6,police:9,guns:7,lgbtq:8,inequality:6},
+    align:{housing:'partial',budget:'strong',biz_reg:'strong',wealth_tax:'partial',homeless_spend:'strong',pensions:'strong',infra:'strong',climate_spend:'partial',healthcare:'strong',edu_fund:'partial',immigration:'strong',abortion:'strong',crim_just:'strong',homeless_enf:'strong',k12:'strong',drugs:'partial',police:'strong',guns:'strong',lgbtq:'strong',inequality:'partial'},
+    stances:{housing:'Supports incentive-based housing growth that preserves local control rather than statewide mandates. More cautious than Porter on overriding city zoning decisions.',budget:"More fiscally disciplined than most Democrats in the race. Would look at both revenue options and spending efficiency. Has real-world experience managing LA's large municipal budget.",biz_reg:"Believes California overregulates and that streamlining the business environment is essential to keeping jobs in the state. Has notable oil industry donors — a signal of his moderate lean on business.",wealth_tax:'Supports higher taxes on wealthy Californians but less aggressively than Porter. Would not make new wealth taxes his first fiscal priority.',homeless_spend:"Most experienced candidate on homelessness management — dealt with LA's escalating crisis throughout his mayoral tenure. Supports a mix of spending, enforcement, and accountability for results.",pensions:'Most credible candidate on pension reform given his hands-on mayoral experience managing pension obligations. Would likely push for structural changes to improve long-term sustainability.',infra:"Transformed LA's public transit system as mayor — generated billions for bus and rail expansion. Has the strongest infrastructure executive record of any candidate in this race.",climate_spend:"Supports California's climate goals but is more moderate on the pace and cost of the energy transition. Oil industry connections raise questions among climate activists about his commitments.",healthcare:"Supports universal healthcare access. Praised healthcare as one of Newsom's genuine successes. Not pushing single-payer but supports expanding coverage and controlling costs.",edu_fund:"Has a complicated education record — supported charter school expansion in LA throughout his mayoralty, which traditional public school advocates view as diverting resources from public schools. Pro-education broadly but not a pure public school champion.",immigration:'Full sanctuary state supporter. Would resist ICE cooperation. His own background and LA constituency make immigration deeply personal.',abortion:"Strong defender of reproductive rights. Would uphold and expand California's constitutional abortion protections.",crim_just:'Supported Prop 36. Best match in the Democratic field for voters who want both tougher sentencing AND better-funded police. His mayoral record demonstrates ability to balance enforcement with community relations.',homeless_enf:'Among the most enforcement-oriented Democrats in the race. Supports mandatory shelter placement and accountability for those who repeatedly refuse services.',k12:'Supported charter schools in LA as a market-based approach to improving outcomes. Stronger on education reform and accountability metrics than pure public-school-first advocates.',drugs:'Conventional Democratic position — treatment-oriented but not pushing full decriminalization. His public safety background makes him more skeptical of purely permissive drug policies.',police:'Strongest police record in the entire Democratic field. Expanded LAPD as mayor, increased officer pay and training investment, and maintained a pro-law enforcement posture throughout his tenure.',guns:"Supports California's strict gun laws and would defend them as governor.",lgbtq:'Strong supporter. Would protect LGBTQ+ rights and resist federal restrictions.',inequality:'Least aggressive on wealth taxes and corporate accountability of the top Democrats. Moderate position — supports labor protections but less likely to pursue aggressive redistribution policies.'}
+  },
+  {id:'mahan',name:'Matt Mahan',title:'Mayor of San Jose',ideo:'Centrist',viability:3,
+    scores:{housing:7,budget:8,biz_reg:8,wealth_tax:4,homeless_spend:7,pensions:7,infra:6,climate_spend:5,healthcare:6,edu_fund:5,immigration:7,abortion:7,crim_just:8,homeless_enf:9,k12:7,drugs:5,police:8,guns:6,lgbtq:7,inequality:4},
+    align:{housing:'strong',budget:'strong',biz_reg:'strong',wealth_tax:'weak',homeless_spend:'strong',pensions:'strong',infra:'partial',climate_spend:'weak',healthcare:'partial',edu_fund:'weak',immigration:'partial',abortion:'strong',crim_just:'strong',homeless_enf:'strong',k12:'strong',drugs:'partial',police:'strong',guns:'partial',lgbtq:'strong',inequality:'weak'},
+    stances:{housing:"Supports aggressive housing production — used San Jose's permitting authority to fast-track tiny homes and emergency shelters. Believes building speed and volume is the core solution to the housing crisis.",budget:'Most fiscally disciplined candidate in the Democratic field. Would prioritize spending efficiency and government accountability over new taxes. Brings a Silicon Valley-influenced approach to government operations.',biz_reg:"Explicitly argues California overregulates businesses and that this is driving people and companies out of the state. Would push the most aggressive deregulation agenda of any Democrat in this race.",wealth_tax:'Weakest on taxing the ultra-wealthy. His Silicon Valley donor base is directly opposed to new wealth taxes. Would not make this a priority and would likely resist new wealth tax proposals.',homeless_spend:'Focused on accountability for homelessness spending rather than raw investment levels. Built hundreds of tiny homes in San Jose as a cost-effective, outcomes-oriented intervention.',pensions:'More likely than other Democrats to push for pension reform given his municipal budget experience dealing with pension obligations firsthand.',infra:"Supports infrastructure investment but it's not his signature issue. His background is more oriented toward tech-enabled government efficiency than traditional infrastructure.",climate_spend:'Least aggressive on climate spending in the Democratic field. Would maintain existing programs but would not push for aggressive expansion or new mandates.',healthcare:"Supports affordability but has no distinctive healthcare platform. Not a priority issue for his campaign.",edu_fund:'Accountability and outcomes-focused over raw funding increases. Closer to a school choice position than a robust public investment stance — a meaningful gap for traditional public school advocates.',immigration:"Less vocal sanctuary state champion than other Democrats. Has not made immigration a centerpiece of his campaign.",abortion:"Supports abortion rights and California's constitutional protections.",crim_just:'Supported Prop 36. Achieved a one-third reduction in San Jose street homelessness through a combination of enforcement and services. Has the strongest results-based record on public safety outcomes.',homeless_enf:'Most aggressive enforcement stance in the field. Supports arresting unhoused people who repeatedly refuse shelter placements — and defends this with outcomes data showing reduced chronic homelessness.',k12:'Market-oriented approach to education. Supports accountability metrics and is open to charter schools. Backed by tech executives who favor innovation and competition over traditional public school models.',drugs:'More skeptical of decriminalization than other Democrats. Enforcement is part of his approach to addressing visible drug markets in public spaces.',police:'Strong police funding and investment advocate. His San Jose record shows willingness to resource law enforcement as an integral part of a public safety strategy.',guns:"Supports California's existing gun laws but is not pushing to expand them aggressively. Less of a signature issue for him than for other Democrats.",lgbtq:'Supports LGBTQ+ rights and protections.',inequality:'Most business-oriented Democrat in the race. Views economic growth and job creation as the path to reducing inequality rather than redistribution or wealth taxes.'}
+  },
+  {id:'yee',name:'Betty Yee',title:'Former CA State Controller',ideo:'Center-Left',viability:1,
+    scores:{housing:6,budget:9,biz_reg:6,wealth_tax:7,homeless_spend:6,pensions:8,infra:7,climate_spend:6,healthcare:7,edu_fund:7,immigration:8,abortion:8,crim_just:6,homeless_enf:5,k12:6,drugs:6,police:6,guns:7,lgbtq:8,inequality:7},
+    align:{housing:'partial',budget:'strong',biz_reg:'partial',wealth_tax:'strong',homeless_spend:'partial',pensions:'strong',infra:'strong',climate_spend:'partial',healthcare:'strong',edu_fund:'strong',immigration:'strong',abortion:'strong',crim_just:'partial',homeless_enf:'partial',k12:'partial',drugs:'partial',police:'partial',guns:'strong',lgbtq:'strong',inequality:'strong'},
+    stances:{housing:'Supports building more housing as part of a broader affordability agenda. Has not proposed the most aggressive supply mandates but views housing production as essential.',budget:"Her signature issue. As Controller for 8 years she oversaw the state's books. Would bring the most credentialed fiscal management to the governor's office and would prioritize budget accountability above all else.",biz_reg:'Moderate on regulation — focused on efficiency and accountability rather than either aggressive deregulation or expansion of requirements.',wealth_tax:'Supports taxing wealthy Californians as part of a responsible approach to closing the deficit. Frames this as sound fiscal policy rather than ideology.',homeless_spend:'Focused on accountability for how homelessness dollars are spent rather than raw investment amounts. Would require rigorous outcome tracking and performance metrics.',pensions:'Deep expertise — sat on both CalPERS and CalSTRS boards throughout her tenure. Most credentialed candidate on pension reform. Would likely pursue structural improvements to long-term sustainability.',infra:'Supports infrastructure investment as part of sound fiscal planning. Would subject projects to rigorous cost-benefit analysis.',climate_spend:'Supports existing climate programs but would apply fiscal discipline and cost-effectiveness standards to them.',healthcare:'Supports expanding healthcare access and controlling costs. Standard center-left position with a fiscal accountability lens.',edu_fund:"Supports robust public school funding. Her focus is on whether education dollars are reaching classrooms efficiently, not just on the total amount spent.",immigration:'Full sanctuary state supporter. Standard Democratic position on resisting federal ICE enforcement.',abortion:"Strongly supports reproductive rights and California's constitutional protections.",crim_just:'Conventional center-left position. No distinctive enforcement or sentencing reform agenda.',homeless_enf:'Leans services-first. More focused on spending accountability than enforcement tactics.',k12:"Supports public schools. Focused on whether education funding is being spent effectively rather than structural debates about charter schools.",drugs:'Conventional Democratic position — treatment over criminalization.',police:'Supports both accountability and adequate resourcing. Centrist position without strong emphasis in either direction.',guns:"Supports California's strict gun laws and would defend them.",lgbtq:'Strong supporter of LGBTQ+ rights and protections.',inequality:'Supports labor protections and reducing the wealth gap through progressive taxation and efficient delivery of public services.'}
+  },
+  {id:'thurmond',name:'Tony Thurmond',title:'CA Superintendent of Public Instruction',ideo:'Progressive',viability:1,
+    scores:{housing:7,budget:5,biz_reg:5,wealth_tax:7,homeless_spend:6,pensions:6,infra:6,climate_spend:7,healthcare:7,edu_fund:10,immigration:8,abortion:9,crim_just:5,homeless_enf:5,k12:8,drugs:6,police:5,guns:8,lgbtq:9,inequality:8},
+    align:{housing:'strong',budget:'partial',biz_reg:'partial',wealth_tax:'strong',homeless_spend:'partial',pensions:'partial',infra:'partial',climate_spend:'strong',healthcare:'strong',edu_fund:'strong',immigration:'strong',abortion:'strong',crim_just:'weak',homeless_enf:'weak',k12:'strong',drugs:'partial',police:'weak',guns:'strong',lgbtq:'strong',inequality:'strong'},
+    stances:{housing:'Proposed building 2 million housing units on surplus state land — an ambitious and largely untested approach. Frames housing access as directly connected to student stability and education outcomes.',budget:"Has not put forward detailed budget proposals. His background is education policy, not broad fiscal management — this is a gap in his candidacy.",biz_reg:'Standard progressive position — views regulation as essential protection for workers and consumers, not a burden on economic growth.',wealth_tax:'Supports higher taxes on the wealthy to fund education, public services, and reduce the structural deficit.',homeless_spend:'Supports investing in housing and mental health services. Views homelessness through a lens of systemic inequality and inadequate social support, not individual failure.',pensions:'No distinctive position. Likely to protect teacher pension obligations given his core constituency.',infra:"Supports infrastructure investment but it's not a centerpiece issue for his campaign.",climate_spend:"Supports California's climate goals and clean energy investment programs.",healthcare:'Supports expanding access and controlling costs. Standard progressive position on healthcare.',edu_fund:'Unmatched in this field. As Superintendent since 2019 he expanded preschool access for 4-year-olds statewide, launched universal school meals, significantly increased school counselors, and raised teacher pay. Public education is not just a policy position for him — it is his entire career and personal mission.',immigration:"Full sanctuary state supporter. Has been vocal about the impact of immigration enforcement on California schoolchildren and their families.",abortion:"Strongly supports reproductive rights. Would defend and expand California's constitutional protections as governor.",crim_just:'Weakest law-and-order record in the field. His social worker background informs an equity-first approach to crime. Opposed Prop 36. Focuses on upstream causes rather than penalties.',homeless_enf:'Services-first, non-coercive approach. Does not support mandatory shelter placement or enforcement-first homelessness policies.',k12:"The most credentialed candidate on public K-12 education by a wide margin. Deeply opposed to charter school expansion. Has led the nation's largest state school system for 7 years.",drugs:'Treatment and harm reduction over criminalization. Consistent with his social work background.',police:"No meaningful police investment record. Public safety is not his issue — his background is social work and education administration.",guns:"Supports California's strict gun laws and would defend them as governor.",lgbtq:'Strongly supportive. Would make California a national refuge for LGBTQ+ students and families facing persecution in other states.',inequality:'Grew up on public assistance — his personal story informs every policy position. Views public education as the primary engine of economic mobility and the most direct tool for reducing inequality.'}
+  }
+];
+
+var selected=[],ranked=[],dragSrc=null;
+function allTopics(){return TOPICS.fiscal.concat(TOPICS.social);}
+function topicById(id){var a=allTopics();for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i];}return null;}
+
+function openModal(id,e){
+  if(e)e.stopPropagation();
+  var t=topicById(id);if(!t)return;
+  document.getElementById('mIcon').textContent=t.icon;
+  document.getElementById('mTitle').textContent=t.name;
+  document.getElementById('mCat').textContent=t.cat+' Policy';
+  document.getElementById('mDesc').textContent=t.desc;
+  document.getElementById('mWhy').textContent=t.why;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('modalOverlay'))closeModal();
+}
+
+function renderTopics(){
+  ['fiscal','social'].forEach(function(cat){
+    var grid=document.getElementById(cat+'-grid');
+    TOPICS[cat].forEach(function(t){
+      var el=document.createElement('div');
+      el.className='chip';el.dataset.id=t.id;
+      el.innerHTML='<div class="chip-icon">'+t.icon+'</div><div class="chip-body"><div class="chip-name">'+t.name+'</div><div class="chip-cat">'+t.cat+' Policy</div></div><div class="info-btn">&#9432;</div><div class="chip-chk">&#10003;</div>';
+      el.querySelector('.info-btn').addEventListener('click',function(e){openModal(t.id,e);});
+      el.addEventListener('click',function(e){if(e.target.classList.contains('info-btn'))return;toggleTopic(t.id,el);});
+      grid.appendChild(el);
+    });
+  });
+}
+
+function toggleTopic(id,el){
+  var idx=selected.indexOf(id);
+  if(idx===-1){if(selected.length>=10)return;selected.push(id);el.classList.add('sel');}
+  else{selected.splice(idx,1);el.classList.remove('sel');}
+  document.getElementById('selCnt').textContent=selected.length;
+  document.getElementById('pickBtn').disabled=selected.length<3;
+}
+
+function goToRank(){
+  if(selected.length<3)return;
+  ranked=selected.slice();renderRankList();goTo('s-rank');
+}
+
+function renderRankList(){
+  var list=document.getElementById('rankList');list.innerHTML='';
+  ranked.forEach(function(id,i){
+    var t=topicById(id);
+    var el=document.createElement('div');
+    el.className='rank-item';el.draggable=true;el.dataset.id=id;
+    el.innerHTML='<div class="rank-n '+(i<3?'hi':'')+'">'+( i+1)+'</div><div class="rank-icon">'+t.icon+'</div><div class="rank-body"><div class="rank-name">'+t.name+'</div><div class="rank-cat">'+t.cat+' Policy</div></div><div class="drag-hdl">&#8942;</div>';
+    el.addEventListener('dragstart',function(e){dragSrc=el;el.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    el.addEventListener('dragend',function(){el.classList.remove('dragging');});
+    el.addEventListener('dragover',function(e){e.preventDefault();el.classList.add('over');});
+    el.addEventListener('dragleave',function(){el.classList.remove('over');});
+    el.addEventListener('drop',function(e){e.preventDefault();el.classList.remove('over');if(dragSrc&&dragSrc!==el){swap(dragSrc.dataset.id,id);renderRankList();}});
+    el.addEventListener('touchstart',function(e){dragSrc=el;el.classList.add('dragging');},{passive:true});
+    el.addEventListener('touchmove',function(e){
+      e.preventDefault();var touch=e.touches[0];
+      document.querySelectorAll('.rank-item').forEach(function(r){r.classList.remove('over');});
+      var tgt=document.elementFromPoint(touch.clientX,touch.clientY);
+      var ri=tgt&&tgt.closest?tgt.closest('.rank-item'):null;
+      if(ri&&ri!==el)ri.classList.add('over');
+    },{passive:false});
+    el.addEventListener('touchend',function(e){
+      el.classList.remove('dragging');var touch=e.changedTouches[0];
+      var tgt=document.elementFromPoint(touch.clientX,touch.clientY);
+      var ri=tgt&&tgt.closest?tgt.closest('.rank-item'):null;
+      if(ri&&ri!==el){ri.classList.remove('over');swap(el.dataset.id,ri.dataset.id);renderRankList();}
+    });
+    list.appendChild(el);
+  });
+}
+
+function swap(id1,id2){
+  var a=ranked.indexOf(id1),b=ranked.indexOf(id2);
+  if(a>-1&&b>-1){var tmp=ranked[a];ranked[a]=ranked[b];ranked[b]=tmp;}
+}
+
+function computeResults(){
+  var weights=ranked.map(function(_,i){return Math.max(10-i*1.2,1);});
+  var total=weights.reduce(function(a,b){return a+b;},0);
+  var scored=CANDS.map(function(c){
+    var s=0;ranked.forEach(function(tid,i){s+=(c.scores[tid]!==undefined?c.scores[tid]:5)*weights[i];});
+    return{c:c,pct:Math.round((s/(total*10))*100)};
+  });
+  scored.sort(function(a,b){return b.pct-a.pct;});
+  renderResults(scored.slice(0,3));goTo('s-results');
+}
+
+function renderResults(top3){
+  document.getElementById('resHeadline').textContent='Your top match: '+top3[0].c.name;
+  var body=document.getElementById('resBody');body.innerHTML='';
+  var bdgs=[{lbl:'#1 Match',cls:'gold'},{lbl:'#2 Match',cls:'silver'},{lbl:'#3 Match',cls:'bronze'}];
+  top3.forEach(function(item,i){
+    var c=item.c,pct=item.pct;
+    var topTopics=ranked.slice(0,Math.min(ranked.length,6));
+    var rows=topTopics.map(function(tid){
+      var t=topicById(tid);
+      var a=c.align[tid]||'partial';
+      var pc=a==='strong'?'p-strong':a==='partial'?'p-partial':'p-weak';
+      var pt=a==='strong'?'Strong':a==='partial'?'Partial':'Gap';
+      var stance=c.stances[tid]||'Detailed position not available.';
+      return '<div class="issue-row"><div class="issue-header"><div class="issue-ico">'+t.icon+'</div><div class="issue-lbl">'+t.name+'</div><div class="pill '+pc+'">'+pt+'</div><div class="expand-icon">&#9662;</div></div><div class="issue-detail">'+stance+'</div></div>';
+    }).join('');
+    var vdots=[1,2,3,4,5].map(function(d){return '<div class="vdot '+(d<=c.viability?'on':'')+'"></div>';}).join('');
+    var card=document.createElement('div');
+    card.className='cand-card';
+    card.innerHTML=
+      '<div class="card-top"><div class="rank-bdg '+bdgs[i].cls+'">'+bdgs[i].lbl+'</div><div class="cand-info"><div class="cand-name">'+c.name+'</div><div class="cand-title">'+c.title+'</div><div class="cand-ideo">'+c.ideo+'</div></div><div class="match-score"><div class="score-big">'+pct+'%</div><div class="score-lbl">Match</div><div class="score-bar-w"><div class="score-bar-f" style="width:'+pct+'%"></div></div></div></div>'+
+      '<div class="card-mid"><div class="tap-hint">&#9662; Tap any row to read this candidate\'s position</div><div class="issues">'+rows+'</div></div>'+
+      '<div class="card-bot"><div class="via-lbl">Primary Viability</div><div class="via-dots">'+vdots+'</div></div>';
+    card.querySelectorAll('.issue-row').forEach(function(row){
+      row.querySelector('.issue-header').addEventListener('click',function(){row.classList.toggle('open');});
+    });
+    body.appendChild(card);
+  });
+  var caveat=document.createElement('div');
+  caveat.className='caveat-box';
+  caveat.innerHTML='<div class="caveat-ttl">&#9888;&#65039; The Strategic Vote Problem</div><div class="caveat-txt">California\'s top-two primary means only the top two vote-getters advance regardless of party. With 7 Democrats splitting the vote, there is a real risk Democrats get locked out entirely. Weigh viability ratings above when deciding whether to vote your values or vote strategically.</div>';
+  body.appendChild(caveat);
+  var restart=document.createElement('button');
+  restart.className='btn-ghost';restart.textContent='&#8592; Start Over';
+  restart.addEventListener('click',function(){
+    selected=[];ranked=[];
+    document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel');});
+    document.getElementById('selCnt').textContent='0';
+    document.getElementById('pickBtn').disabled=true;
+    goTo('s-intro');
+  });
+  body.appendChild(restart);
+}
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  var map={'s-intro':0,'s-pick':33,'s-rank':66,'s-results':100};
+  document.getElementById('prog').style.width=(map[id]||0)+'%';
+}
+
+renderTopics();
+</script>
+</body>
+</html>
